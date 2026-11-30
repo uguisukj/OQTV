@@ -1,100 +1,74 @@
-# 𓂀 O OLHO QUE TUDO VÊ
+# 𓂀 WEDJAT v3.0 — O Olho que Tudo Vê
 
-**Terminal de Vigilância Ancestral — Canivete Suíço Hacker**
+WEDJAT é um **aplicativo desktop de janela própria**, inspirado no painel cyber-egípcio enviado. Não usa um terminal como interface visual: a interface é gráfica e o terminal não fica embutido como tela principal.
 
-```
-                    𓂀
-    ╔══════════════════════════════════════════════════════╗
-    ║           O   O L H O   Q U E   T U D O   V Ê        ║
-    ║              Terminal de Vigilância Ancestral        ║
-    ║                     WEDJAT  v1.0                     ║
-    ╚══════════════════════════════════════════════════════╝
-```
+## Recursos incluídos nesta versão
 
-> *"Aquele que observa o que os outros não veem"*
+- Dashboard preto / ouro / turquesa com animação de selo, relógio e timeline.
+- Métricas reais do computador onde o aplicativo desktop está executando (CPU, RAM, disco, sistema, arquitetura, uptime e hostname).
+- Hash SHA-256, SHA-512, SHA3-256, SHA3-512, MD5 e SHA-1.
+- DNS lookup.
+- Verificação de uma porta TCP **somente em 127.0.0.1**.
+- Base64 encode/decode, UUID v4 e estatísticas de texto.
+- Registro de atividades na interface.
 
-Ferramenta completa de terminal com estética do **Egito Antigo** + **Ouroboros**, pensada para rodar em **GitHub Codespaces**, Linux, WSL ou qualquer terminal moderno.
+## Rodar como aplicativo desktop
 
----
+O Codespaces é uma máquina Linux remota. Para ter uma **janela de aplicativo nativa no seu computador**, clone o repositório privado no seu computador e rode o cliente local:
 
-## O que tem dentro
+### Windows
 
-| Módulo | Ferramentas |
-|--------|-------------|
-| **Sistema** | Info do host, memória, disco, top processos |
-| **Rede** | IP local/público, DNS lookup, Port Scan, Ping, HTTP Headers |
-| **Recon / OSINT** | WHOIS, GeoIP, Reverse DNS, Tech Detect |
-| **Criptografia** | Hash (MD5/SHA/BLAKE2), hash de arquivo, Base64, gerador e analisador de senha, UUID |
-| **Ancestral** | Ouroboros, Olho de Hórus (Wedjat), tradutor hieróglifo, lore |
+1. Instale Python 3.11+.
+2. Abra PowerShell nesta pasta.
+3. Execute:
 
----
-
-## Instalação (Codespaces / Linux)
-
-```bash
-# 1. Clone ou abra o repo no Codespace
-git clone <seu-repo>
-cd olho-que-tudo-ve
-
-# 2. Instale as dependências
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 3. Rode
-python olho.py
+python app.py
 ```
 
-Ou de forma modular:
+O WEDJAT abre em janela própria. O terminal serve apenas para iniciar o programa; não é a interface.
+
+### Linux (Ubuntu/Debian)
 
 ```bash
-python -m olho.main
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
 ```
 
----
+### macOS
 
-## Dependências
+Instale Python 3.11+ e execute:
 
-- `rich` — interface rica no terminal
-- `requests` — chamadas a APIs públicas
-- `psutil` — informações de sistema
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
 
-Tudo leve e compatível com Codespaces.
+## GitHub Codespaces e privacidade
 
----
-
-## Filosofia
-
-Não é um framework de ataque.  
-É um **canivete suíço de observação**.
-
-O **Olho de Hórus (Wedjat)** representa proteção e percepção completa.  
-O **Ouroboros** representa o ciclo eterno de olhar → compreender → voltar a olhar.
-
-Use com responsabilidade.
-
----
+- Mantenha o repositório **Private** e restrinja os colaboradores.
+- Não coloque tokens, senhas ou chaves no código; use GitHub Codespaces Secrets.
+- Não publique portas do Codespace desnecessariamente.
+- O Codespace remoto não consegue criar uma janela desktop diretamente no seu computador. Use-o para editar e manter o código; execute `app.py` localmente para a janela nativa. Se você abrir uma porta no Codespaces, isso será uma prévia web, não uma janela desktop local.
+- Privado não significa invisível ao proprietário da organização, administradores autorizados ou ao provedor de hospedagem. Revise permissões e políticas do GitHub.
 
 ## Estrutura
 
-```
-olho-que-tudo-ve/
-├── olho.py                 # launcher
-├── requirements.txt
-├── README.md
-└── olho/
-    ├── main.py             # menu principal
-    ├── core/
-    │   └── theme.py        # cores
-    ├── ui/
-    │   ├── art.py          # banners + Ouroboros
-    │   └── console.py      # helpers rich
-    └── tools/
-        ├── system.py
-        ├── network.py
-        ├── recon.py
-        ├── crypto.py
-        └── ancestral.py
+```text
+app.py          cliente desktop + API local
+ui/index.html   interface gráfica WEDJAT
+requirements.txt dependências
 ```
 
----
+## Limites de segurança
 
-𓂀 **O Olho que Tudo Vê** • 𓆙 **Ouroboros**
+As funções são utilitários de diagnóstico e criptografia. O verificador de portas foi limitado ao loopback (`127.0.0.1`); não há varredura de redes externas, exploração, persistência ou ocultação de atividade.
